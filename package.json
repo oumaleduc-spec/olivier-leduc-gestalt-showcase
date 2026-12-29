@@ -1,0 +1,12 @@
+{
+  "name": "gestalt-website-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/verify.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

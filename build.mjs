@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const dst=path.join(root,'dist');
+const pages=JSON.parse(fs.readFileSync(path.join(root,'content/pages.json'),'utf8'));
+const data=Object.fromEntries(pages.map(p=>[p.slug,p]));
+if(!data.index || new Set(pages.map(p=>p.slug)).size!==pages.length || pages.some(p=>!/^[a-z-]+$/.test(p.slug))) throw new Error('Invalid page slugs');
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rel=(p,s)=>(p==='index'?'':'../')+(s==='index'?'./':s+'/');
+const asset=(p,f)=>(p==='index'?'':'../')+f;
+const link=(p,s,label,cls='')=>'<a class="'+e(cls)+'" href="'+rel(p,s)+'">'+e(label||data[s].title)+'</a>';
+const services=['individuelle','couple','distance'];
+const nav=p=>link(p,'index','Accueil')+'<details><summary>Accompagnements</summary><div class="drop">'+services.map(s=>link(p,s)).join('')+'</div></details>'+link(p,'approche')+link(p,'supervision')+link(p,'infos');
+const header=p=>'<a class="skip" href="#main">Aller au contenu</a><div class="demo-note">Site fictif · démonstration technique · aucune consultation proposée</div><header class="top"><div class="wrap head"><a class="brand" href="'+rel(p,'index')+'"><b>Cabinet Gestalt</b><small>Showcase</small></a><nav class="nav" id="navigation" aria-label="Navigation principale">'+nav(p)+'</nav>'+link(p,'infos','Découvrir le parcours','btn')+'<button type="button" class="menu-toggle" aria-label="Afficher le menu" aria-controls="navigation" aria-expanded="false">☰</button></div></header>';
+const blocks=p=>data[p].blocks.map(b=>b.type==='heading'?'<h2>'+e(b.text)+'</h2>':'<p>'+e(b.text)+'</p>').join('');
+const home=()=>'<section class="hero"><div class="wrap hero-grid"><div><div class="kicker">Démonstration de design</div><h1>'+e(data.index.title)+'</h1><p class="lead">'+e(data.index.intro)+'</p><div class="actions">'+link('index','infos','Découvrir le parcours','btn')+link('index','approche','Notre approche','btn secondary')+'</div></div><div class="demo-panel" aria-hidden="true"></div></div></section><section class="section"><div class="wrap"><div class="intro"><h2>Les accompagnements</h2></div><div class="cards">'+services.map(s=>'<article class="service"><div class="rule"></div><h3>'+e(data[s].title)+'</h3><p>'+e(data[s].intro)+'</p>'+link('index',s,'En savoir plus →','inline')+'</article>').join('')+'</div></div></section><section class="section soft"><div class="wrap split"><div><h2>Un parcours simple</h2>'+blocks('index')+'</div><div class="quote"><h3>Informations pratiques</h3><p>Une page dédiée aux modalités et à la réservation fictive.</p>'+link('index','infos','Découvrir →','inline')+'</div></div></section>';
+const article=p=>'<section class="article-head"><div class="wrap article-banner"><div class="banner-copy"><div class="crumb">'+link(p,'index','Accueil')+' / '+e(data[p].title)+'</div><h1>'+e(data[p].title)+'</h1><p>'+e(data[p].intro)+'</p></div></div></section><section class="section"><div class="wrap article-grid"><article class="prose">'+blocks(p)+'</article><aside class="aside"><h3>Informations pratiques</h3><p>Prototype sans données personnelles et sans réservation réelle.</p>'+link(p,'infos','Voir les modalités','btn')+'</aside></div></section>';
+const footer=p=>'<footer><div class="wrap"><div class="footgrid"><div><b>Cabinet Gestalt — démonstration</b><p>Un projet de portfolio par Ouma Leduc.</p></div><div><b>Accompagnements</b>'+services.map(s=>link(p,s)).join('')+'</div><div><b>Navigation</b>'+['approche','supervision','infos'].map(s=>link(p,s)).join('')+'</div></div><div class="copyright">Showcase · Aucun service réel</div></div></footer>';
+const render=p=>'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+e(data[p].title)+' — Démonstration Gestalt</title><meta name="description" content="'+e(data[p].description)+'"><link rel="stylesheet" href="'+asset(p,'assets/style.css')+'"></head><body>'+header(p)+'<main id="main">'+(p==='index'?home():article(p))+'</main>'+footer(p)+'<script src="'+asset(p,'assets/main.js')+'" defer></script></body></html>';
+fs.rmSync(dst,{recursive:true,force:true});
+fs.mkdirSync(dst,{recursive:true});
+fs.cpSync(path.join(root,'assets'),path.join(dst,'assets'),{recursive:true});
+for(const p of pages){
+ const dir=p.slug==='index'?dst:path.join(dst,p.slug);
+ fs.mkdirSync(dir,{recursive:true});
+ fs.writeFileSync(path.join(dir,'index.html'),render(p.slug));
+}
+fs.writeFileSync(path.join(dst,'robots.txt'),'User-agent: *\nDisallow: /\n');
+console.log('Built '+pages.length+' static pages in dist/');

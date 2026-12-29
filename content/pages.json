@@ -1,0 +1,118 @@
+[
+  {
+    "slug": "index",
+    "title": "Un espace pour se rencontrer",
+    "intro": "Une démonstration de site vitrine pour un cabinet de Gestalt-thérapie.",
+    "description": "Exemple de page d'accueil d'un cabinet fictif.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Ce site de démonstration illustre une navigation claire, une présentation des accompagnements et un parcours de prise de rendez-vous sans collecte de données."
+      }
+    ]
+  },
+  {
+    "slug": "individuelle",
+    "title": "Accompagnement individuel",
+    "intro": "Un exemple de page de présentation d'un accompagnement individuel.",
+    "description": "Exemple de page de service.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Le cadre"
+      },
+      {
+        "type": "paragraph",
+        "text": "Cette page montre comment organiser une description de service avec des sections courtes et un accès aux informations pratiques."
+      }
+    ]
+  },
+  {
+    "slug": "couple",
+    "title": "Accompagnement de couple",
+    "intro": "Un exemple de page dédiée aux couples.",
+    "description": "Exemple de page de service pour les couples.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Les modalités"
+      },
+      {
+        "type": "paragraph",
+        "text": "Le contenu est fictif et sert à montrer la mise en page, sans conseil thérapeutique ni proposition de soins."
+      }
+    ]
+  },
+  {
+    "slug": "distance",
+    "title": "Accompagnement à distance",
+    "intro": "Un exemple de page de service à distance.",
+    "description": "Exemple de page de service à distance.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Préparer un rendez-vous"
+      },
+      {
+        "type": "paragraph",
+        "text": "Les modalités peuvent être regroupées dans une page dédiée, éditable depuis le fichier JSON."
+      }
+    ]
+  },
+  {
+    "slug": "approche",
+    "title": "L’approche",
+    "intro": "Présenter une démarche de manière lisible.",
+    "description": "Exemple de page éditoriale.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Une architecture éditoriale"
+      },
+      {
+        "type": "paragraph",
+        "text": "Le texte est séparé du code et peut être modifié sans réécrire les gabarits HTML."
+      }
+    ]
+  },
+  {
+    "slug": "supervision",
+    "title": "Supervision",
+    "intro": "Une page de présentation d'un service professionnel.",
+    "description": "Exemple de page de supervision.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Une page dédiée"
+      },
+      {
+        "type": "paragraph",
+        "text": "Chaque service dispose d'une route propre et de métadonnées distinctes."
+      }
+    ]
+  },
+  {
+    "slug": "infos",
+    "title": "Informations pratiques",
+    "intro": "Exemple de parcours de contact et de réservation.",
+    "description": "Démonstration du parcours de rendez-vous.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Réservation — démonstration"
+      },
+      {
+        "type": "paragraph",
+        "text": "Aucun rendez-vous ne peut être pris sur ce site fictif. Il n'y a pas de formulaire, de transmission de données ni de lien de réservation réel."
+      },
+      {
+        "type": "heading",
+        "text": "Contact"
+      },
+      {
+        "type": "paragraph",
+        "text": "Les coordonnées du cabinet réel ne sont pas incluses dans cette version."
+      }
+    ]
+  }
+]
